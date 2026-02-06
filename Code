@@ -1,0 +1,13 @@
+clc; clear; close all;
+% DC motor parameters
+J = 0.01; B = 0.1; Kt = 0.01; Kb = 0.01; R = 1; L = 0.5;
+% Transfer function (speed/voltage)
+motor = tf(Kt, [J*L (J*R+B*L) (B*R+Kt*Kb)]);
+% PID controller
+C = pid(100,200,10);
+% Closed-loop system
+sys = feedback(C*motor,1);
+% Step response
+step(sys);
+grid on;
+title('DC Motor Voltage Control');
